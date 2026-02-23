@@ -1,0 +1,2384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ETM - Expense Tracker</title>
+</head>
+<style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+
+
+body {
+   min-height: 100vh;
+   background: #e8e0d9; font-family: system-ui, -apple-system, sans-serif;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+
+
+
+
+}
+
+
+
+
+.container {
+  width: 100%;
+  max-width: 90%;
+  height: 100vh;
+  background: #ddc1a7;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  display: flex;
+  position: relative;
+  transition: all 0.6s ease;
+}
+
+
+
+
+.panel {
+  flex: 1;
+  padding: 60px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: all 0.6s ease;
+}
+
+
+
+
+.left-panel {
+  background: #cbb293;
+
+
+
+
+}
+
+
+
+
+.right-panel {
+ background: #433831;
+  color: #ffffff;
+  text-align: center;
+  align-items: center;
+  border-top-left-radius: 80px;
+  border-bottom-left-radius: 80px;
+}
+.right-panel p {  margin-bottom: 30px;}
+
+
+
+
+h1 {
+   font-size: 2.8rem;
+  margin-bottom: 1.8rem;
+  color: #433831;
+  font-weight: 700;
+}
+
+
+
+
+.right-panel h1 {
+  color: #ffffff;
+}
+
+
+
+
+.error-message {
+  color: #ff4444;
+  background: rgba(255, 68, 68, 0.15);
+  padding: 12px;
+  border-radius: 10px;
+  margin: 1rem 0;
+  font-size: 0.95rem;
+  display: none;
+}
+
+
+
+
+.form-group {
+  margin-bottom: 1.4rem;
+}
+
+
+
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #4a3a3a;
+  font-weight: 500;
+}
+
+
+
+
+.auth-input {
+  width:          100%;
+  padding:        15px 16px;
+  border:         none;
+  border-radius:  15px;
+  background:     #5b4f47;
+  color:          #ffffff;
+  font-size:      1.05rem;
+  text-align:     center;
+}
+
+
+
+
+/* Optional - better placeholder visibility */
+.auth-input::placeholder {
+  color:          rgba(255, 255, 255, 0.65);
+  opacity:        1;   /* Firefox needs this */
+}
+
+
+
+
+.btn {
+  padding: 14px 32px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+
+
+
+.btn-login {
+ background: #ffffff;
+  color: #433831;
+  margin: 1.5rem 0 1.8rem;
+  width: 100%;
+  border-radius: 15px;
+}
+
+
+
+
+.btn-register, .btn-show-form {
+  background: #ffffff;
+  color: #433831;
+  padding: 16px 60px;
+  border-radius: 15px;
+}
+
+
+
+
+.btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+
+
+
+.social-text {
+  text-align: center;
+  color: #5a4a4a;
+  margin: 1.5rem 0 1rem;
+  font-size: 0.95rem;
+}
+
+
+
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 1.8rem;
+}
+
+
+
+
+.social-icons a {
+  width: 48px;
+  height: 48px;
+  background: #b8a698;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3c2f2f;
+  font-size: 1.6rem;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+
+
+
+.social-icons a:hover {
+  background: #a69886;
+  transform: translateY(-2px);
+}
+
+
+
+
+.toggle-text {
+  text-align: center;
+  margin-top: 2rem;
+  color: #5a4a4a;
+  font-size: 0.95rem;
+}
+
+
+
+
+.toggle-btn {
+  background: none;
+  border: none;
+  color: #3c2f2f;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+
+
+.right-panel .toggle-btn {
+  color: #e8e0d9;
+}
+
+
+
+
+#registerForm {
+  display: none;
+  width: 100%;
+  max-width: 380px;
+}
+
+
+
+
+/* Dashboard */
+.dashboard {
+  position: absolute;
+  inset: 0;
+  background: #cbb293;
+  display: none;
+  flex-direction: column;
+  color: #e8e0d9;
+  padding: 30px;
+  text-align: center;
+}
+
+
+
+
+.dashboard.show {
+  display: flex;
+}
+
+
+
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+
+
+
+.profile {
+  background: #3c2f2f;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+
+
+
+.balance-card {
+  background: #3c2f2f;
+  border-radius: 16px;
+  padding: 30px;
+  margin: 20px 0;
+}
+
+
+
+
+.balance-card h2 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  opacity: 0.9;
+}
+
+
+
+
+.balance-amount {
+  font-size: 3.2rem;
+  font-weight: bold;
+}
+
+
+
+
+.summary {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+
+
+
+/* .card {
+  background: #3c2f2f;
+  border-radius: 16px;
+  padding: 30px 50px;
+  flex: 1;
+  max-width: 300px;
+} */
+
+
+
+
+    /* CARDS */
+    .card{
+        background:#5a4b3f;
+        color:white;
+        padding:30px;
+        border-radius:25px;
+        text-align:center;
+        margin:20px 0;
+    }
+
+
+
+
+.income { color: #a0d995; }
+.expense { color: #ff9999; }
+
+
+
+
+.date {
+  background: #3c2f2f;
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+  display: inline-block;
+}
+
+
+
+
+/* Profile Page */
+.profile-page {
+  position: absolute;
+  inset: 0;
+  background: #cbb293;
+  display: none;
+  flex-direction: column;
+  color: #e8e0d9;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+
+
+
+.profile-page.show {
+  display: flex;
+}
+
+
+
+
+.nav-btn {
+  background: #3c2f2f;
+  color: #e8e0d9;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+
+
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+
+
+
+.profile-pic {
+  width: 110px;
+  height: 110px;
+  background: #3c2f2f;
+  border-radius: 50%;
+}
+
+
+
+
+.user-info h2 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+
+
+
+.bio {
+  opacity: 0.9;
+}
+
+
+
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+
+
+
+.stat-card {
+  background: #3c2f2f;
+  border-radius: 16px;
+  padding: 25px;
+  text-align: center;
+}
+
+
+
+
+.stat-card .amount {
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+
+
+
+.section-title {
+  background: #3c2f2f;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 1.3rem;
+  margin: 30px 0 20px;
+  text-align: center;
+}
+
+
+
+
+.personal-details {
+  background: #3c2f2f;
+  border-radius: 16px;
+  padding: 25px;
+}
+
+
+
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #4a3a3a;
+}
+
+
+
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+
+
+
+.edit-icon {
+  background: none;
+  border: none;
+  color: #e8e0d9;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+
+
+
+.edit-icon:hover {
+  color: #ce9265;
+}
+
+
+
+
+/* Bio edit styling */
+.user-info .bio {
+  margin: 0;
+  flex: 1;
+}
+
+
+
+
+.user-info .edit-icon {
+  font-size: 1.1rem;
+  opacity: 0.7;
+}
+
+
+
+
+.user-info .edit-icon:hover {
+  opacity: 1;
+  color: #ce9265;
+}
+
+
+
+
+/* ── Pages ─────────────────────────────────────────────────────────────── */
+.section.page {
+  position: absolute;
+  inset: 0;
+  background: #cbb293;
+  display: none;
+  flex-direction: column;
+  padding: 20px;
+  color: #3c2f2f;
+  overflow-y: auto;
+}
+
+
+
+
+.section.page.active {
+  display: flex;
+}
+
+
+
+
+.transaction-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 20px 0 30px;
+}
+
+
+
+
+.transaction-form input,
+.transaction-form select,
+.transaction-form button {
+  grid-column: span 2;
+}
+
+
+
+
+.transaction-form button {
+  background: #3c2f2f;
+  color: white;
+  padding: 14px;
+  font-size: 1.1rem;
+}
+
+
+
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+
+
+
+th, td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #4a3a3a;
+}
+
+
+
+
+th {
+  background: #3c2f2f;
+  color: white;
+}
+
+
+
+
+.delete-btn {
+  background: #a94442;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+
+
+.delete-btn:hover {
+  background: #c9302c;
+}
+
+
+
+
+/* Make cards clickable */
+.card.income, .card.expense {
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+
+
+
+.card.income:hover, .card.expense:hover {
+  transform: translateY(-4px);
+}
+
+
+
+
+
+
+
+
+/* ── Cleaner Dashboard (inspired by version 2) ──────────────────────────────── */
+
+
+
+
+.dashboard {
+  background: #cbb293;
+  padding: 20px 24px;
+}
+
+
+
+
+.main-balance {
+  background: #5a4b3f;
+  color: white;
+  padding: 40px 20px;
+  border-radius: 24px;
+  text-align: center;
+  margin: 24px 0 32px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+}
+
+
+
+
+.main-balance h2 {
+  font-size: 1.45rem;
+  margin-bottom: 12px;
+  opacity: 0.92;
+}
+
+
+
+
+.main-balance h1 {
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+
+
+
+.small-cards {
+  display: flex;
+  gap: 18px;
+}
+
+
+
+
+.small-card {
+  flex: 1;
+  background: #5a4b3f;
+  color: white;
+  padding: 26px 18px;
+  border-radius: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+
+
+
+.small-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+}
+
+
+
+
+.income-card  { background: #5a7a4f; }  /* slightly greener */
+.expense-card { background: #a14b4b; }  /* slightly redder */
+
+
+
+
+.small-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  opacity: 0.95;
+}
+
+
+
+
+.small-card h2 {
+  font-size: 2.6rem;
+  font-weight: 700;
+}
+
+
+
+
+/* Pages ──────────────────────────────────────────────── */
+
+
+
+
+/* .back-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+} */
+
+
+
+
+/* .back {
+  font-weight: bold;
+  color: #433831;
+  font-size: 1.15rem;
+  cursor: pointer;
+} */
+
+
+
+
+.back{
+    cursor:pointer;
+    margin-bottom:10px;
+    color:#5a4b3f;
+    font-weight:bold;
+}
+
+
+
+
+.page-card {
+  background: #5a4b3f;
+  color: white;
+  padding: 28px;
+  border-radius: 22px;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+
+
+
+.page-card h2 {
+  font-size: 1.8rem;
+}
+
+
+
+
+/* Form tweaks */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+
+
+
+form input, form select, form button {
+  padding: 14px 16px;
+  font-size: 1.05rem;
+  border-radius: 12px;
+  border: none;
+}
+
+
+
+
+form button {
+  background: #5a4b3f;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+
+
+
+form button:hover {
+  background: #6b5c50;
+}
+
+
+
+
+/* Table improvements */
+table {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+
+
+
+th {
+  background: #5a4b3f;
+  color: white;
+  padding: 14px 10px;
+}
+
+
+
+
+td {
+  padding: 14px 10px;
+}
+
+
+
+
+tr:nth-child(even) {
+  background: #f9f7f4;
+}
+
+
+
+
+.header2{
+    background:#eee;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-radius:0 0 20px 20px;
+}
+
+
+
+
+
+
+
+
+.form-row {
+  display: flex;
+  gap: 20px;
+}
+
+
+
+
+.form-row > * {
+  flex: 1;                   /* both fields equal width */
+  min-width: 0;
+}
+
+
+
+
+/* ── Separate class for auth inputs (version 2 / renamed) ─────────────────────── */
+.auth-input2 {
+  width:          100%;
+  padding:        15px 16px;
+  border:         none;
+  border-radius:  15px;
+  background:    #ffffff;
+  color:        #5b4f47;
+  font-size:      1.05rem;
+  text-align:     center;
+}
+
+
+
+
+.auth-input2::placeholder {
+  color:          rgba(34, 30, 30, 0.65);
+  opacity:        1;
+}
+
+
+
+
+/* Optional: better select arrow for dark background */
+.auth-input2.auth-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23ffffff' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 10px;
+  padding-right: 36px;
+  cursor: pointer;
+}
+    /* ── Side Menu ───────────────────────────────────────────── */
+
+
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: -320px;
+  width: 320px;
+  height: 100vh;
+  background: #5a4b3f;
+  color: #ffffff;
+  border-top-left-radius: 80px;
+  border-bottom-left-radius: 80px;
+  padding: 40px 30px;
+  transition: right 0.4s ease;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.side-menu.open {
+  right: 0;
+}
+
+
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+
+.menu-header h2 {
+  font-size: 1.6rem;
+  letter-spacing: 2px;
+}
+
+
+.close-btn {
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+
+.menu-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+
+.menu-links li {
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+
+.menu-links li:hover {
+  opacity: 0.7;
+}
+
+
+.logout-item {
+  margin-top: auto;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+/* ─── Reset ─── */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* ─── Page Background ─── */
+body{
+  background:#c9ad8f;
+  padding:20px;
+}
+
+/* ─── Back Button + Title ─── */
+.top-bar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.back-btn{
+  font-size:28px;
+  cursor:pointer;
+}
+
+.goal-title{
+  font-size:32px;
+  font-weight:bold;
+  color:#3d2e23;
+}
+
+/* ─── Goal Card ─── */
+.goal-card{
+  background:#d9bfa5;
+  padding:20px;
+  border-radius:25px;
+  margin-bottom:30px;
+}
+
+/* Row (Name, Amount, Date) */
+.goal-row{
+  display:flex;
+  gap:15px;
+  margin-bottom:15px;
+}
+
+/* Input Style */
+.goal-input{
+  flex:1;
+  padding:15px;
+  border:none;
+  border-radius:15px;
+  background:#eeeeee;
+  font-size:18px;
+}
+
+/* Textarea */
+.goal-note{
+  width:100%;
+  height:140px;
+  padding:15px;
+  border:none;
+  border-radius:15px;
+  background:#eeeeee;
+  resize:none;
+  font-size:18px;
+}
+/* ────────────────────────────────────────────────
+   Mobile-first responsive fixes
+──────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+
+    body {
+        background: #c9ad8f;
+        padding: 12px;
+    }
+
+    .container {
+        max-width: 100%;
+        height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+        flex-direction: column;     /* ← crucial change */
+        overflow-y: auto;
+    }
+
+    .panel {
+        flex: none;
+        width: 100%;
+        min-height: 50vh;
+        padding: 32px 20px;         /* much smaller padding */
+    }
+
+    .left-panel {
+        order: 2;                   /* login form comes after welcome text on mobile */
+        background: #cbb293;
+        border-radius: 0;
+    }
+
+    .right-panel {
+        order: 1;
+        border-radius: 0;
+        padding: 40px 20px 20px;
+        min-height: auto;
+    }
+
+    .right-panel h1 {
+        font-size: 2.2rem;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+    }
+
+    .auth-input,
+    .auth-input2 {
+        padding: 14px 16px;
+        font-size: 1rem;
+        border-radius: 12px;
+    }
+
+    .btn {
+        padding: 14px;
+        font-size: 1rem;
+    }
+
+    .btn-register,
+    .btn-show-form {
+        padding: 14px 40px;
+        width: 100%;
+        margin: 12px 0;
+    }
+
+    /* ── Dashboard ──────────────────────────────────────── */
+    .dashboard,
+    .section.page,
+    .profile-page {
+        padding: 16px;
+    }
+
+    .header2 {
+        padding: 12px 16px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .main-balance {
+        padding: 28px 16px;
+        margin: 16px 0;
+        border-radius: 20px;
+    }
+
+    .main-balance h1 {
+        font-size: 3.2rem;
+    }
+
+    .small-cards {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .small-card {
+        padding: 24px 16px;
+    }
+
+    .small-card h2 {
+        font-size: 2.2rem;
+    }
+
+    /* ── Forms & Tables ─────────────────────────────────── */
+    .form-row {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .transaction-form {
+        grid-template-columns: 1fr;
+    }
+
+    table,
+    thead,
+    tbody,
+    th,
+    td,
+    tr {
+        display: block;
+    }
+
+    thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+
+    tr {
+        margin-bottom: 16px;
+        border: 1px solid #ccc;
+        border-radius: 12px;
+        background: white;
+    }
+
+    td {
+        border: none;
+        border-bottom: 1px solid #eee;
+        position: relative;
+        padding-left: 50%;
+        text-align: right;
+    }
+
+    td:before {
+        position: absolute;
+        top: 12px;
+        left: 16px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        content: attr(data-label);
+        text-align: left;
+        font-weight: bold;
+        color: #555;
+    }
+
+    /* Add data-label attributes in HTML or via JS if needed */
+    /* Example in render functions: td.setAttribute('data-label', 'Title:'); */
+
+    /* ── Side Menu ──────────────────────────────────────── */
+    .side-menu {
+        width: 280px;
+        right: -280px;
+    }
+
+    .side-menu.open {
+        right: 0;
+    }
+
+    .menu-links li {
+        font-size: 1.5rem;
+    }
+
+    /* ── Profile ────────────────────────────────────────── */
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-row {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+    }
+}
+
+
+/* Extra safety for very small phones */
+@media (max-width: 480px) {
+    h1            { font-size: 1.9rem; }
+    .main-balance h1 { font-size: 2.6rem; }
+    .small-card h2   { font-size: 1.9rem; }
+    .auth-input,
+    .auth-input2     { font-size: 0.95rem; }
+    .btn             { font-size: 0.95rem; }
+}
+
+
+</style>
+
+
+<body>
+
+
+
+
+<div class="container">
+
+
+
+
+ <!-- Login / Register Panels -->
+  <div class="panel left-panel" id="loginPanel">
+    <h1>Login</h1>
+    <div id="loginError" class="error-message"></div>
+
+
+    <form id="loginForm">
+      <div class="form-group">
+        <input type="text" id="loginUsername" class="auth-input" placeholder="Username" required>
+      </div>
+      <div class="form-group">
+        <input type="password" id="loginPassword" class="auth-input" placeholder="Password" required>
+      </div>
+      <button type="submit" class="btn btn-login">Login</button>
+    </form>
+  </div>
+
+
+  <div class="panel right-panel" id="registerPanel">
+    <div id="welcomeContent">
+      <h1>Hello Welcome!</h1>
+      <p>Don't have an account? Create one now!</p>
+      <button class="btn btn-show-form" onclick="showRegisterForm()">Register</button>
+    </div>
+
+
+    <form id="registerForm" style="display:none; width:100%; max-width:420px; margin:0 auto;">
+  <h1>Registration</h1>
+  <div id="registerError" class="error-message"></div>
+
+
+  <div class="form-group">
+    <label>Username</label>
+    <input type="text" id="regUsername" class="auth-input2" placeholder="Username" required>
+  </div>
+  <div class="form-group">
+    <label>Email</label>
+    <input type="email" id="regEmail" class="auth-input2" placeholder="Email" required>
+  </div>
+  <div class="form-group">
+    <label>Password</label>
+    <input type="password" id="regPassword" class="auth-input2" placeholder="Password" required>
+  </div>
+
+
+  <button type="submit" class="btn btn-register">Register</button>
+</form>
+
+
+    <div class="toggle-text" style="margin-top: 1.5rem;">
+      Already have an account?
+      <button class="toggle-btn" onclick="showLogin()">Login</button>
+    </div>
+  </div>
+
+
+<!-- ── Dashboard ─────────────────────────────────────────────────────── -->
+<div class="dashboard section active" id="dashboard">
+  <div class="header2">
+    <h1>ETM</h1>
+    <h3>Expense Tracker Manager</h3>
+      <button onclick="toggleMenu()" style="font-size:22px; background:none; border:none; cursor:pointer;">☰</button>
+</div>
+  <div class="header">
+    <button class="nav-btn" onclick="showProfile()">Profile</button>
+    <div class="date" id="currentDate"></div>
+    <button class="nav-btn" onclick="logout()">Logout</button>
+  </div>
+
+
+
+
+  <div class="card main-balance">
+    <h2>BALANCE</h2>
+    <h1 id="balance">₱0.00</h1>
+  </div>
+
+
+
+
+  <div class="small-cards">
+    <div class="small-card income-card" onclick="showIncomePage()">
+      <h3>INCOME</h3>
+      <h2 id="totalIncome">₱0.00</h2>
+    </div>
+
+
+
+
+    <div class="small-card expense-card" onclick="showExpensePage()">
+      <h3>EXPENSE</h3>
+      <h2 id="totalExpense">₱0.00</h2>
+    </div>
+  </div>
+
+
+
+
+</div>
+<!-- ── Income Page ─────────────────────────────────────────────────────── -->
+<div class="section page" id="incomePage">
+
+
+
+
+  <div class="header2">
+    <h1>ETM</h1>
+    <h3>Expense Tracker Manager</h3>
+    <button onclick="toggleMenu()" style="font-size:22px; background:none; border:none; cursor:pointer;">☰</button>
+</div>
+
+
+
+
+  <div class="back-header">
+    <span class="back" onclick="showDashboard()">← Back</span>
+
+
+  </div>
+
+
+
+
+    <div class="card">
+       <h2>INCOME</h2>
+    </div>
+
+
+
+
+  <form id="incomeForm">
+    <div class="form-row">
+        <input type="text"   id="incomeTitle"  class = "auth-input2"  placeholder="Title" required>
+         <input type="number" id="incomeAmount"  class = "auth-input2"  placeholder="Amount" min="1" step="any" required>
+   </div>
+    <div class="form-row">
+      <select id="incomeCategory" class = "auth-input2"  required>
+        <option value="" disabled selected>— Select Category —</option>
+        <option value="Salary">Salary</option>
+        <option value="Allowance">Allowance</option>
+        <option value="Freelance">Freelance</option>
+        <option value="Gift">Gift / Received</option>
+        <option value="Other">Other</option>
+      </select>
+      <input type="date" id="incomeDate" class = "auth-input2"  required>
+
+
+
+
+    </div>
+
+
+
+
+
+
+
+
+    <button type="submit">ADD</button>
+  </form>
+
+
+
+
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Amount</th>
+        <th>Category</th>
+        <th>Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="incomeList"></tbody>
+  </table>
+</div>
+<!-- ── Expense Page ─────────────────────────────────────────────────────── -->
+<div class="section page" id="expensePage">
+
+
+  <div class="header2">
+    <h1>ETM</h1>
+    <h3>Expense Tracker Manager</h3>
+    <button onclick="toggleMenu()" style="font-size:22px; background:none; border:none; cursor:pointer;">☰</button>
+</div>
+
+
+
+
+  <div class="back-header">
+    <span class="back" onclick="showDashboard()">← Back</span>
+
+
+  </div>
+
+
+
+
+    <div class="card">
+       <h2>Expense</h2>
+    </div>
+
+
+
+
+
+
+
+
+  <form id="expenseForm">
+    <div class="form-row">
+      <input type="text"   id="expenseTitle"  class = "auth-input2"    placeholder="Title" required>
+       <input type="number" id="expenseAmount"  class = "auth-input2"   placeholder="Amount" min="1" step="any" required> </div>
+    <div class="form-row">
+        <select id="expenseCategory" class = "auth-input2"  required>
+            <option value="" disabled selected>— Select Category —</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Bills">Bills</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Other">Other</option>
+        </select>
+     <input type="date" id="expenseDate" class = "auth-input2"  required>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <button type="submit">ADD</button>
+  </form>
+
+
+
+
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Amount</th>
+        <th>Category</th>
+        <th>Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="expenseList"></tbody>
+  </table>
+</div>
+
+
+
+
+
+
+
+
+  <!-- ── Profile Page ──────────────────────────────────────────────────── -->
+  <div class="profile-page" id="profilePage">
+    <div class="header">
+      <button class="nav-btn back" onclick="showDashboard()">← Back</button>
+      <button class="nav-btn" onclick="logout()">Logout</button>
+    </div>
+
+
+
+
+    <div class="profile-header">
+      <div class="profile-pic"></div>
+      <div class="user-info">
+        <h2 id="profileUsername">Username</h2>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <p class="bio" id="profileBio">Bio:</p>
+          <button class="edit-icon" onclick="editField('bio')">✏️</button>
+        </div>
+      </div>
+    </div>
+
+
+
+
+    <div class="stats">
+      <div class="stat-card"><div>Balance</div><div class="amount" id="profileBalance">₱0.00</div></div>
+      <div class="stat-card"><div>Highest Expense</div><div class="amount" id="highestExpense">₱0.00</div></div>
+      <div class="stat-card"><div>Income This Week</div><div class="amount" id="weeklyIncome">₱0.00</div></div>
+    </div>
+
+
+
+
+    <div class="section-title">Personal Details</div>
+    <div class="personal-details">
+      <div class="detail-row"><span>Name:</span> <span id="detailName">—</span> <button class="edit-icon" onclick="editField('name')">✏️</button></div>
+      <div class="detail-row"><span>Email:</span> <span id="detailEmail">—</span> <button class="edit-icon" onclick="editField('email')">✏️</button></div>
+      <div class="detail-row"><span>Hometown:</span> <span id="detailHometown">—</span> <button class="edit-icon" onclick="editField('hometown')">✏️</button></div>
+      <div class="detail-row"><span>Birthday:</span> <span id="detailBirthday">—</span> <button class="edit-icon" onclick="editField('birthday')">✏️</button></div>
+      <div class="detail-row"><span>Gender:</span> <span id="detailGender">—</span> <button class="edit-icon" onclick="editField('gender')">✏️</button></div>
+    </div>
+  </div>
+
+
+</div>
+
+<!-- ── Goal Page ───────────────────────────────────────── -->
+<div class="section page" id="goalPage">
+
+
+  <div class="header2">
+    <div>
+      <h1>ETM</h1>
+      <h3>Expense Tracker Manager</h3>
+    </div>
+    <button onclick="toggleMenu()" style="font-size:22px; background:none; border:none; cursor:pointer;">☰</button>
+  </div>
+
+  <span class="back" onclick="showDashboard()">← Back</span>
+
+  <h2 class="goal-title">Goal</h2>
+
+  <!-- Goal Card 1 -->
+  <div class="goal-card">
+    <div class="goal-row">
+      <input type="text" placeholder="Name:" class="goal-input">
+      <input type="text" placeholder="Amount: ₱00.00/₱00.00" class="goal-input">
+      <input type="text" placeholder="Date mm/dd/yyyy" class="goal-input">
+    </div>
+    <textarea placeholder="Note:" class="goal-note"></textarea>
+  </div>
+
+  <!-- Goal Card 2 -->
+  <div class="goal-card">
+    <div class="goal-row">
+      <input type="text" placeholder="Name:" class="goal-input">
+      <input type="text" placeholder="Amount: ₱00.00/₱00.00" class="goal-input">
+      <input type="text" placeholder="Date mm/dd/yyyy" class="goal-input">
+    </div>
+    <textarea placeholder="Note:" class="goal-note"></textarea>
+  </div>
+
+  <!-- Goal Card 3 -->
+  <div class="goal-card">
+    <div class="goal-row">
+      <input type="text" placeholder="Name:" class="goal-input">
+      <input type="text" placeholder="Amount: ₱00.00/₱00.00" class="goal-input">
+      <input type="text" placeholder="Date mm/dd/yyyy" class="goal-input">
+    </div>
+    <textarea placeholder="Note:" class="goal-note"></textarea>
+  </div>
+
+</div>
+
+
+</div>
+<!-- ── About Us Page ───────────────────────────────────────── -->
+<div class="section page" id="aboutPage">
+
+
+  <div class="header2">
+    <h1>ETM</h1>
+    <h3>Expense Tracker Manager</h3>
+    <button onclick="toggleMenu()" style="font-size:22px; background:none; border:none; cursor:pointer;">☰</button>
+  </div>
+
+
+  <span class="back" onclick="showDashboard()">← Back</span>
+
+
+  <div class="page-card">
+    <h2>About Us</h2>
+
+
+    <p style="margin-top:20px; line-height:1.7;">
+      ETM (Expense Tracker Manager) is a web-based financial tracking system
+      designed to simplify the way users manage their money.
+    </p>
+
+
+    <p style="margin-top:15px; line-height:1.7;">
+      The platform allows users to record income, track expenses,
+      monitor balance updates, and review financial activity
+      in an organized and accessible dashboard.
+    </p>
+
+
+    <p style="margin-top:15px; line-height:1.7;">
+      This project was developed as an academic system project
+      to demonstrate practical skills in web development using
+      HTML, CSS, and JavaScript.
+    </p>
+
+
+    <p style="margin-top:15px; line-height:1.7;">
+      Our mission is to provide a clean, simple, and efficient
+      financial management tool that promotes responsible money handling.
+    </p>
+  </div>
+
+
+</div>
+<!-- ── Side Navigation Menu ───────────────────────────── -->
+<div class="side-menu" id="sideMenu">
+  <div class="menu-header">
+    <h2>MENU</h2>
+    <span class="close-btn" onclick="toggleMenu()">›</span>
+  </div>
+
+
+  <ul class="menu-links">
+    <li onclick="showDashboard(); toggleMenu()">Home</li>
+    <li onclick="showProfile(); toggleMenu()">Profile</li>
+    <li onclick="showIncomePage(); toggleMenu()">Income</li>
+    <li onclick="showExpensePage(); toggleMenu()">Expense</li>
+    <li onclick="showGoalPage(); toggleMenu()">Goal</li>
+    <li onclick="showAboutPage(); toggleMenu()">About</li>
+  </ul>
+
+
+  <div class="logout-item" onclick="logout(); toggleMenu()">
+    Log out ⎋
+  </div>
+</div>
+
+
+
+
+<script>
+    // ────────────────────────────────────────────────────────────────
+// Global state
+// ────────────────────────────────────────────────────────────────
+
+
+
+
+let currentUser = null;
+let incomes = [];
+let expenses = [];
+
+
+
+
+// DOM elements
+const container       = document.querySelector('.container');
+const loginPanel      = document.getElementById('loginPanel');
+const registerPanel   = document.getElementById('registerPanel');
+const dashboard       = document.getElementById('dashboard');
+const incomePage      = document.getElementById('incomePage');
+const expensePage     = document.getElementById('expensePage');
+const profilePage     = document.getElementById('profilePage');
+
+
+
+
+const loginError      = document.getElementById('loginError');
+const registerError   = document.getElementById('registerError');
+const currentDateEl   = document.getElementById('currentDate');
+
+
+
+
+// ────────────────────────────────────────────────────────────────
+// Utility functions
+// ────────────────────────────────────────────────────────────────
+
+
+
+
+function formatCurrency(num) {
+    return num.toLocaleString('en-PH', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+
+
+
+function showError(el, msg) {
+    el.textContent = msg;
+    el.style.display = 'block';
+}
+
+
+
+
+function hideError(el) {
+    el.style.display = 'none';
+}
+
+
+
+
+function updateDate() {
+    const now = new Date();
+    currentDateEl.textContent = now.toLocaleDateString('en-PH', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    });
+}
+
+
+
+
+// ────────────────────────────────────────────────────────────────
+// Page navigation
+// ────────────────────────────────────────────────────────────────
+
+
+function hideAllMainViews() {
+    dashboard.classList.remove('show');
+    incomePage.classList.remove('active');
+    expensePage.classList.remove('active');
+    profilePage.classList.remove('show');
+
+
+    
+    document.getElementById('goalPage')?.classList.remove('active');
+    document.getElementById('aboutPage')?.classList.remove('active');
+
+
+    container.style.transform = 'translateX(0)';
+}
+
+
+function showLogin() {
+    hideAllMainViews();
+    loginPanel.style.display = 'flex';
+    registerPanel.style.display = 'flex';
+    document.getElementById('welcomeContent').style.display = 'block';
+    document.getElementById('registerForm').style.display = 'none';
+}
+
+
+function showDashboard() {
+    hideAllMainViews();
+    dashboard.classList.add('show');
+    loadTransactions();
+    updateUI();
+}
+
+
+function showIncomePage() {
+    hideAllMainViews();
+    incomePage.classList.add('active');
+}
+
+
+function showExpensePage() {
+    hideAllMainViews();
+    expensePage.classList.add('active');
+}
+
+
+function showProfile() {
+    hideAllMainViews();
+    profilePage.classList.add('show');
+    loadProfile();
+}
+
+
+
+function showGoalPage() {
+    hideAllMainViews();
+    document.getElementById('goalPage').classList.add('active');
+}
+
+
+function showAboutPage() {
+    hideAllMainViews();
+    document.getElementById('aboutPage').classList.add('active');
+}
+
+
+// ────────────────────────────────────────────────────────────────
+// Data persistence (per user)
+// ────────────────────────────────────────────────────────────────
+
+
+
+
+function loadTransactions() {
+    if (!currentUser) return;
+    const key = `transactions_${currentUser}`;
+    const data = JSON.parse(localStorage.getItem(key) || '{}');
+    incomes = data.incomes || [];
+    expenses = data.expenses || [];
+}
+
+
+
+
+function saveTransactions() {
+    if (!currentUser) return;
+    const key = `transactions_${currentUser}`;
+    localStorage.setItem(key, JSON.stringify({ incomes, expenses }));
+}
+
+
+
+
+function updateUI() {
+    incomes.sort((a,b) => new Date(b.date) - new Date(a.date));
+    expenses.sort((a,b) => new Date(b.date) - new Date(a.date));
+
+
+
+
+    const totalIncome  = incomes.reduce((sum, i) => sum + Number(i.amount), 0);
+    const totalExpense = expenses.reduce((sum, e) => sum + Number(e.amount), 0);
+    const balance      = totalIncome - totalExpense;
+
+
+
+
+    document.getElementById('balance').textContent     = "₱" + formatCurrency(balance);
+    document.getElementById('totalIncome').textContent = "₱" + formatCurrency(totalIncome);
+    document.getElementById('totalExpense').textContent= "₱" + formatCurrency(totalExpense);
+
+
+
+
+    // Profile stats (simple version)
+    document.getElementById('profileBalance').textContent = "₱" + formatCurrency(balance);
+    document.getElementById('highestExpense').textContent = expenses.length > 0
+        ? "₱" + formatCurrency(Math.max(...expenses.map(e => Number(e.amount))))
+        : "₱0.00";
+
+
+
+
+    renderIncomeList();
+    renderExpenseList();
+}
+
+
+
+
+function renderIncomeList() {
+    const tbody = document.getElementById('incomeList');
+    tbody.innerHTML = '';
+    incomes.forEach((item, i) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${item.title}</td>
+            <td>₱${formatCurrency(Number(item.amount))}</td>
+            <td>${item.category}</td>
+            <td>${item.date}</td>
+            <td><button class="delete-btn" onclick="deleteIncome(${i})">Delete</button></td>
+        `;
+        tr.innerHTML = `
+    <td data-label="Title">${item.title}</td>
+    <td data-label="Amount">₱${formatCurrency(Number(item.amount))}</td>
+    <td data-label="Category">${item.category}</td>
+    <td data-label="Date">${item.date}</td>
+    <td data-label="Action"><button class="delete-btn" onclick="delete$$   {type}(   $${i})">Delete</button></td>
+`;
+        tbody.appendChild(tr);
+    });
+}
+
+
+
+
+function renderExpenseList() {
+    const tbody = document.getElementById('expenseList');
+    tbody.innerHTML = '';
+    expenses.forEach((item, i) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${item.title}</td>
+            <td>₱${formatCurrency(Number(item.amount))}</td>
+            <td>${item.category}</td>
+            <td>${item.date}</td>
+            <td><button class="delete-btn" onclick="deleteExpense(${i})">Delete</button></td>
+        `;
+        tr.innerHTML = `
+    <td data-label="Title">${item.title}</td>
+    <td data-label="Amount">₱${formatCurrency(Number(item.amount))}</td>
+    <td data-label="Category">${item.category}</td>
+    <td data-label="Date">${item.date}</td>
+    <td data-label="Action"><button class="delete-btn" onclick="delete$$   {type}(   $${i})">Delete</button></td>
+`;
+        tbody.appendChild(tr);
+    });
+}
+
+
+
+
+function deleteIncome(index) {
+    incomes.splice(index, 1);
+    saveTransactions();
+    updateUI();
+}
+
+
+
+
+function deleteExpense(index) {
+    expenses.splice(index, 1);
+    saveTransactions();
+    updateUI();
+}
+
+
+
+
+// ────────────────────────────────────────────────────────────────
+// Profile
+// ────────────────────────────────────────────────────────────────
+
+
+
+
+function loadProfile() {
+    if (!currentUser) return;
+    const user = JSON.parse(localStorage.getItem('user_' + currentUser) || '{}');
+
+
+
+
+    document.getElementById('profileUsername').textContent = user.username || currentUser;
+    document.getElementById('profileBio').textContent = 'Bio: ' + (user.bio || '');
+    document.getElementById('detailName').textContent     = user.name     || '—';
+    document.getElementById('detailEmail').textContent    = user.email    || '—';
+    document.getElementById('detailHometown').textContent = user.hometown || '—';
+    document.getElementById('detailBirthday').textContent = user.birthday || '—';
+    document.getElementById('detailGender').textContent   = user.gender   || '—';
+}
+
+
+
+
+function editField(field) {
+    if (!currentUser) return;
+    let currentVal = prompt(`Enter new ${field}:`, '');
+    if (currentVal === null) return;
+
+
+
+
+    currentVal = currentVal.trim();
+    const key = 'user_' + currentUser;
+    let user = JSON.parse(localStorage.getItem(key) || '{}');
+
+
+
+
+    user[field] = currentVal;
+    localStorage.setItem(key, JSON.stringify(user));
+    loadProfile();
+}
+
+
+
+
+// ────────────────────────────────────────────────────────────────
+// Auth
+// ────────────────────────────────────────────────────────────────
+
+
+
+
+document.getElementById('registerForm').addEventListener('submit', e => {
+    e.preventDefault();
+    hideError(registerError);
+
+
+    const username = document.getElementById('regUsername').value.trim();
+    const email    = document.getElementById('regEmail').value.trim();
+    const password = document.getElementById('regPassword').value;
+
+
+    if (!username || !email || !password) {
+        showError(registerError, "Please fill in all fields.");
+        return;
+    }
+
+
+    if (username.length < 3) {
+        showError(registerError, "Username must be at least 3 characters.");
+        return;
+    }
+
+
+    if (localStorage.getItem('user_' + username)) {
+        showError(registerError, "Username already taken. Please choose another.");
+        return;
+    }
+
+
+    // Minimal password strength check (optional but good practice)
+    if (password.length < 6) {
+        showError(registerError, "Password should be at least 6 characters.");
+        return;
+    }
+
+
+    const userData = {
+        username,
+        email,
+        password,
+        bio: '',
+        name: '',
+        hometown: '',
+        birthday: '',
+        gender: ''
+    };
+
+
+    localStorage.setItem('user_' + username, JSON.stringify(userData));
+
+
+    alert("Registration successful! You can now log in.");
+   
+    // Reset & switch back to login view
+    document.getElementById('registerForm').reset();
+    showLogin();
+});
+
+
+document.getElementById('loginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    hideError(loginError);
+
+
+
+
+    const username = document.getElementById('loginUsername').value.trim();
+    const password = document.getElementById('loginPassword').value;
+
+
+
+
+    const stored = localStorage.getItem('user_' + username);
+    if (!stored) {
+        showError(loginError, "Account not found.");
+        return;
+    }
+
+
+
+
+    const user = JSON.parse(stored);
+    if (user.password !== password) {
+        showError(loginError, "Incorrect password.");
+        return;
+    }
+
+
+
+
+    currentUser = username;
+    localStorage.setItem('currentUser', username);
+
+
+
+
+    showDashboard();
+});
+
+
+
+
+function logout() {
+    currentUser = null;
+    localStorage.removeItem('currentUser');
+   
+    showAuthScreen();   // ← this now shows the login screen properly
+   
+    alert("Logged out successfully.");
+}
+
+
+// ────────────────────────────────────────────────────────────────
+// Forms – Add transactions
+// ────────────────────────────────────────────────────────────────
+
+
+
+
+document.getElementById('incomeForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const amount = parseFloat(document.getElementById('incomeAmount').value);
+
+
+
+
+    if (isNaN(amount) || amount <= 0) {
+        alert("Please enter a positive amount.");
+        return;
+    }
+
+
+
+
+    incomes.push({
+        title:    document.getElementById('incomeTitle').value.trim(),
+        amount,
+        category: document.getElementById('incomeCategory').value,
+        date:     document.getElementById('incomeDate').value
+    });
+
+
+
+
+    document.getElementById('incomeForm').reset();
+    saveTransactions();
+    updateUI();
+    showDashboard();
+});
+
+
+
+
+document.getElementById('expenseForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const amount = parseFloat(document.getElementById('expenseAmount').value);
+
+
+
+
+    if (isNaN(amount) || amount <= 0) {
+        alert("Please enter a positive amount.");
+        return;
+    }
+
+
+
+
+    expenses.push({
+        title:    document.getElementById('expenseTitle').value.trim(),
+        amount,
+        category: document.getElementById('expenseCategory').value,
+        date:     document.getElementById('expenseDate').value
+    });
+
+
+
+
+    document.getElementById('expenseForm').reset();
+    saveTransactions();
+    updateUI();
+    showDashboard();
+});
+
+
+
+
+// ────────────────────────────────────────────────────────────────
+// Init
+// ────────────────────────────────────────────────────────────────
+
+
+// ─────────────────────────────────────────────
+// Init + Page load
+// ─────────────────────────────────────────────
+
+
+window.addEventListener('load', () => {
+    updateDate();
+
+
+    const savedUser = localStorage.getItem('currentUser');
+    if (savedUser && localStorage.getItem('user_' + savedUser)) {
+        currentUser = savedUser;
+        showDashboard();
+    } else {
+        showAuthScreen();   // ← we will define this helper below
+    }
+});
+
+
+// ─────────────────────────────────────────────
+// Helper to show login/register screen
+// ─────────────────────────────────────────────
+
+
+function showAuthScreen() {
+    hideAllMainViews();
+   
+    loginPanel.style.display = 'flex';
+    registerPanel.style.display = 'flex';
+   
+    document.getElementById('welcomeContent').style.display = 'block';
+    document.getElementById('registerForm').style.display = 'none';
+   
+    // Clear forms and errors
+    document.getElementById('loginForm').reset();
+    document.getElementById('registerForm').reset();
+    hideError(loginError);
+    hideError(registerError);
+}
+
+
+// ─────────────────────────────────────────────
+// Side Menu Toggle
+// ─────────────────────────────────────────────
+
+
+function toggleMenu() {
+    const menu = document.getElementById("sideMenu");
+    menu.classList.toggle("open");
+}
+
+
+function showRegisterForm() {
+    document.getElementById('welcomeContent').style.display = 'none';
+    document.getElementById('registerForm').style.display = 'block';
+}
+
+
+function showLogin() {
+    document.getElementById('welcomeContent').style.display = 'block';
+    document.getElementById('registerForm').style.display = 'none';
+   
+    // Optional: clear register form when switching back
+    document.getElementById('registerForm').reset();
+    hideError(registerError);
+}
+
+
+</script>
+</body>
+</html>
+
+
+
